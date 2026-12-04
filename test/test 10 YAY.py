@@ -3,20 +3,22 @@
 #строке, заменив в нем все последующие вхождения его первой буквы на символ «.»
 #(точка). Например, слово «МИНИМУМ» надо преобразовать в «МИНИ.У».
 #Количество пробелов между словами не изменять.
-s = input("Введите строку: ")
+s = input("введите")
+def transform_string(s):
+    result = []
+    first_char = ""
 
-parts = s.split(' ')  # сохраняем количество пробелов
-result = []
+    for char in s:
+        if char == " ":
+            first_char = ""
+            result.append(char)
+        elif first_char == "":
+            first_char = char
+            result.append(char)
+        elif char == first_char:
+            result.append(".")
+        else:
+            result.append(char)
 
-for word in parts:
-    if word:  # непустое слово
-        first = word[0]
-        new_word = first + ''.join(
-            '.' if ch == first else ch
-            for ch in word[1:]
-        )
-        result.append(new_word)
-    else:
-        result.append(word)  # пустой элемент между пробелами
-
-print(' '.join(result))
+    return "".join(result)
+print(transform_string(s))
